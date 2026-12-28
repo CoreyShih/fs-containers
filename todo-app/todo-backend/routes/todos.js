@@ -1,5 +1,6 @@
 const express = require("express");
 const { Todo } = require("../mongo");
+const { set, get } = require("../redis");
 const router = express.Router();
 
 /* GET todos listing. */
@@ -14,6 +15,7 @@ router.post("/", async (req, res) => {
     text: req.body.text,
     done: false,
   });
+  await set("added_todos", Number(await get("added_todos")) + 1);
   res.send(todo);
 });
 
