@@ -15,6 +15,11 @@ router.post("/", async (req, res) => {
     text: req.body.text,
     done: false,
   });
+
+  if (!(await get("added_todos"))) {
+    await set("added_todos", 0);
+  }
+
   await set("added_todos", Number(await get("added_todos")) + 1);
   res.send(todo);
 });
